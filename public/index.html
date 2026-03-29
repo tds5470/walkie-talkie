@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>Walkie Talkie</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Join Screen -->
+  <div id="screen-join" class="screen active">
+    <div class="logo">📻</div>
+    <h1>Walkie Talkie</h1>
+    <p class="subtitle">Share a room code with your friend</p>
+    <div class="input-group">
+      <input id="room-input" type="text" placeholder="ROOM CODE" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button id="join-btn" class="btn-primary">JOIN</button>
+    </div>
+    <button id="random-btn" class="btn-secondary">Generate Random Code</button>
+    <p id="join-error" class="error-msg"></p>
+  </div>
+
+  <!-- Waiting Screen -->
+  <div id="screen-waiting" class="screen">
+    <div class="logo pulse">📻</div>
+    <h2>Waiting for your partner…</h2>
+    <div class="room-display">
+      <span class="label">ROOM</span>
+      <span id="room-display-code" class="room-code"></span>
+    </div>
+    <button id="copy-btn" class="btn-secondary">Copy Room Code</button>
+    <button id="leave-btn-wait" class="btn-ghost">Leave</button>
+  </div>
+
+  <!-- Talk Screen -->
+  <div id="screen-talk" class="screen">
+    <div class="top-bar">
+      <div class="room-pill">
+        <span class="label">ROOM</span>
+        <span id="room-pill-code"></span>
+      </div>
+      <div id="signal-dot" class="signal-dot connected"></div>
+    </div>
+
+    <div id="status-banner" class="status-banner">READY</div>
+
+    <div class="waveform-container">
+      <canvas id="waveform" width="300" height="80"></canvas>
+    </div>
+
+    <button id="ptt-btn" class="ptt-btn">
+      <span class="ptt-icon">🎙️</span>
+      <span class="ptt-label">HOLD TO TALK</span>
+    </button>
+
+    <div id="peer-speaking" class="peer-indicator hidden">
+      <span class="dot blink"></span> Partner is talking…
+    </div>
+
+    <button id="leave-btn-talk" class="btn-ghost" style="margin-top:32px">Leave Room</button>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

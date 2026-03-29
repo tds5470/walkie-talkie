@@ -1,0 +1,16 @@
+{
+  "name": "Walkie Talkie",
+  "short_name": "WalkieTalkie",
+  "description": "Two-person push-to-talk walkie-talkie",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#e94560",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
